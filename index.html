@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photography Portfolio — [Abhishek Kushwaha]</title>
+  <meta name="description" content="Portfolio of [Photographer Name]. Wedding, Portrait, Landscape and Event photography. Book a session online." />
+  <style>
+    :root{--accent:#1f8ef1;--bg:#0f1724;--card:#0b1220;--muted:#9aa6b2;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071024 0%, #081426 100%);color:#eef2f7;line-height:1.45}
+    header{padding:28px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#6ad0ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#072033}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+    nav a:hover{color:#fff}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;padding:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:12px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    h1{margin:0 0 8px;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{background:var(--accent);color:#022235;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+    .btn.secondary{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    /* categories */
+    .tabs{display:flex;gap:10px;margin:24px 0;flex-wrap:wrap}
+    .tab{padding:8px 12px;border-radius:999px;background:var(--glass);cursor:pointer;color:var(--muted)}
+    .tab.active{background:linear-gradient(90deg, rgba(31,142,241,0.12), rgba(106,208,255,0.05));color:#dff3ff;border:1px solid rgba(31,142,241,0.12)}
+
+    /* gallery grid */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .photo{position:relative;overflow:hidden;border-radius:10px;min-height:150px;background:#09121a}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+    .photo:hover img{transform:scale(1.06)}
+    .photo .caption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.45);padding:6px 8px;border-radius:6px;font-size:13px;color:#e8f6ff}
+
+    /* booking card */
+    form.booking{display:flex;flex-direction:column;gap:10px}
+    label{font-size:13px;color:var(--muted)}
+    input,textarea,select{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff}
+    textarea{min-height:100px}
+    .status{padding:10px;border-radius:8px;font-weight:700;text-align:center}
+    .status.success{background:linear-gradient(90deg,#154b2c,#1f8ef1);color:#eafff1}
+    .status.error{background:linear-gradient(90deg,#6b1f1f,#f16464);color:#fff2f2}
+
+    footer{padding:28px;text-align:center;color:var(--muted)}
+
+    /* modal lightbox */
+    .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.7);z-index:60}
+    .lightbox.active{display:flex}
+    .lightbox img{max-width:90vw;max-height:85vh;border-radius:10px;box-shadow:0 8px 40px rgba(2,6,23,0.7)}
+    .lb-close{position:absolute;top:22px;right:22px;color:#fff;background:rgba(0,0,0,0.25);border:none;padding:8px;border-radius:8px;cursor:pointer}
+
+    /* responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}.hero-card{order:2}.sidebar{order:1}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">PX</div>
+      <div>
+        <div style="font-weight:700">[Abhishek Kushwaha]</div>
+        <div style="font-size:13px;color:var(--muted)">Fine Art & Commercial Photographer</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#book">Book</a>
+    </nav>
+  </header>
+
+  <main style="padding:0 24px 60px">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Capture your story — one frame at a time</h1>
+        <p class="lead">Hi, I'm <strong>[Photographer Name]</strong>. I specialize in wedding, portrait, landscape and event photography. Browse the galleries below — click any image to view it larger. Want to book a session? Use the booking panel to the right (or below on mobile).</p>
+
+        <div class="tabs" id="categoryTabs" role="tablist" aria-label="Photo categories">
+          <button class="tab active" data-cat="all">All</button>
+          <button class="tab" data-cat="wedding">Wedding</button>
+          <button class="tab" data-cat="portrait">Portrait</button>
+          <button class="tab" data-cat="landscape">Landscape</button>
+          <button class="tab" data-cat="event">Event</button>
+        </div>
+
+        <section id="portfolio">
+          <div class="gallery" id="gallery">
+            <!-- Photos: replace src with your images -->
+            <div class="photo" data-cat="wedding"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Wedding couple"><div class="caption">Wedding — Golden Hour</div></div>
+            <div class="photo" data-cat="portrait"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Portrait model"><div class="caption">Portrait — Studio</div></div>
+            <div class="photo" data-cat="landscape"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Landscape"><div class="caption">Landscape — Mountains</div></div>
+            <div class="photo" data-cat="event"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Event stage"><div class="caption">Event — Live Concert</div></div>
+            <div class="photo" data-cat="wedding"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Wedding dance"><div class="caption">Wedding — First Dance</div></div>
+            <div class="photo" data-cat="portrait"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Portrait candid"><div class="caption">Portrait — Candid</div></div>
+            <div class="photo" data-cat="landscape"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Seascape"><div class="caption">Landscape — Seascape</div></div>
+            <div class="photo" data-cat="event"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Event crowd"><div class="caption">Event — Crowd</div></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="hero-card sidebar" id="book">
+        <h3 style="margin:0 0 6px">Book a Session</h3>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Quickly request a session — I'll confirm availability within 48 hours.</p>
+
+        <form class="booking" id="bookingForm" onsubmit="return false">
+          <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" required placeholder="Your full name" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="wedding">Wedding</option>
+              <option value="portrait">Portrait</option>
+              <option value="landscape">Landscape</option>
+              <option value="event">Event</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Preferred date & time</label>
+            <input id="date" name="date" type="datetime-local" />
+          </div>
+          <div>
+            <label for="message">Message / Details</label>
+            <textarea id="message" name="message" placeholder="Tell me about the shoot: location ideas, number of people, mood... (optional)"></textarea>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <button class="btn" id="submitBtn">Request Booking</button>
+            <button class="btn secondary" type="button" id="clearBtn">Clear</button>
+          </div>
+
+          <div id="statusBox" aria-live="polite" style="margin-top:10px"></div>
+        </form>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:18px 0" />
+        <div style="font-size:13px;color:var(--muted)">
+          <div><strong>Turnaround</strong>: 48-96 hours for booking confirmation</div>
+          <div style="margin-top:6px"><strong>Contact</strong>: <a href="mailto:hello@example.com" style="color:var(--accent)">hello@example.com</a></div>
+        </div>
+      </aside>
+    </section>
+
+    <section style="margin-top:18px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));">
+      <h2 id="about">About</h2>
+      <p style="color:var(--muted)">[Abhishek Kushwaha] is a storyteller who composes light and emotion into memorable images. Available for commissions worldwide. Based in [City, Country].</p>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> [Abhishek Kushwaha] — All rights reserved.
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose">✕</button>
+    <img id="lbImage" alt="Expanded photo" />
+  </div>
+
+  <script>
+    // small helper: update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Category filtering
+    const tabs = document.querySelectorAll('.tab');
+    const photos = Array.from(document.querySelectorAll('.photo'));
+    tabs.forEach(t=>t.addEventListener('click',()=>{
+      tabs.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      const cat = t.dataset.cat;
+      photos.forEach(p=>{
+        p.style.display = (cat==='all' || p.dataset.cat===cat) ? 'block' : 'none';
+      });
+    }));
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImage');
+    const lbClose = document.getElementById('lbClose');
+    document.querySelectorAll('.photo img').forEach(img=>{
+      img.addEventListener('click',()=>{
+        lbImg.src = img.src.replace(/q=80\&w=1200.*$/,'q=80&w=2000&auto=format&fit=crop');
+        lb.classList.add('active');
+      });
+    });
+    lbClose.addEventListener('click',()=>lb.classList.remove('active'));
+    lb.addEventListener('click',(e)=>{ if(e.target===lb) lb.classList.remove('active') });
+
+    // Booking form logic (client-only mock)
+    const bookingForm = document.getElementById('bookingForm');
+    const statusBox = document.getElementById('statusBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    function showStatus(type, text){
+      statusBox.innerHTML = '';
+      const div = document.createElement('div');
+      div.className = 'status ' + (type==='success' ? 'success' : 'error');
+      div.textContent = text;
+      statusBox.appendChild(div);
+    }
+
+    clearBtn.addEventListener('click', ()=>{
+      bookingForm.reset();
+      statusBox.innerHTML='';
+    });
+
+    submitBtn.addEventListener('click', ()=>{
+      // basic validation
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const category = document.getElementById('category').value;
+      if(!name || !email){ showStatus('error','Please provide name and a valid email.'); return; }
+      // simulate submission
+      submitBtn.disabled = true; submitBtn.textContent = 'Sending...';
+      // Simulate a network request with setTimeout (client-side only). Replace with real API endpoint when ready.
+      setTimeout(()=>{
+        // pretend success
+        showStatus('success', `Thanks ${name.split(' ')[0]} — your request for a ${category} session has been received. Check ${email} for details.`);
+        submitBtn.disabled = false; submitBtn.textContent = 'Request Booking';
+        bookingForm.reset();
+      }, 900);
+    });
+
+    // Accessibility: allow ESC to close lightbox
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') lb.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
